@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>英検2級 単語マスター 100</title>
+<style>
+:root{--ink:#16243a;--sub:#5a6b82;--line:#d5deea;--bg:#f2f6fb;--card:#fff;--main:#1b4f9c;--soft:#e4eefb;--ng:#b3382c;--ngsoft:#fbeae7}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP","Meiryo UI",Meiryo,system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:#fff;border-radius:8px;padding:9px 16px;min-height:44px}
+button:hover:not(:disabled){border-color:var(--main)}
+button:disabled{cursor:default;opacity:.55}
+:focus-visible{outline:3px solid #7fb0f0;outline-offset:2px}
+.pri{background:var(--main);border-color:var(--main);color:#fff;font-weight:700}
+.pri:hover:not(:disabled){background:#153f7e}
+.txt{border:0;background:none;color:var(--main);padding:6px 8px}
+.del{color:var(--ng)}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.bar{max-width:1080px;margin:auto;padding:8px 20px;display:flex;gap:20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+h1{font-size:18px;margin:0}
+nav{display:flex;gap:4px}
+nav button{border:0;background:none;font-weight:700;color:var(--sub);border-radius:8px}
+nav button[aria-current=page]{background:var(--soft);color:var(--main)}
+main{max-width:1080px;margin:auto;padding:20px}
+h2{font-size:18px;margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.two>.card{margin:0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.sub{color:var(--sub);font-size:14px}
+.big{font-size:44px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+.track{height:12px;background:var(--soft);border-radius:6px;overflow:hidden;margin:12px 0 6px}
+.track i{display:block;height:100%;background:var(--main);width:0}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:18px 0 0;border-top:1px solid var(--line);padding-top:14px}
+.stats dt{font-size:13px;color:var(--sub)}
+.stats dd{margin:0;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+fieldset{border:0;padding:0;margin:0 0 16px}
+legend{font-weight:700;padding:0;margin-bottom:8px}
+.pick{display:flex;gap:8px;flex-wrap:wrap}
+.pick label{cursor:pointer;position:relative}
+.pick input{position:absolute;opacity:0}
+.pick span{display:block;border:1px solid var(--line);border-radius:8px;padding:9px 16px}
+.pick input:checked+span{background:var(--soft);border-color:var(--main);color:var(--main);font-weight:700}
+.pick input:focus-visible+span{outline:3px solid #7fb0f0}
+.quiz{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.word{font-size:clamp(34px,5vw,52px);font-weight:700;line-height:1.15;overflow-wrap:anywhere}
+.ex{font-size:18px;margin:12px 0 2px}
+.ex b{color:var(--main)}
+.choice{display:flex;gap:14px;width:100%;text-align:left;font-size:19px;padding:14px 16px;margin-bottom:10px;align-items:center}
+.choice kbd{font:700 14px/26px system-ui;width:26px;flex:none;text-align:center;border-radius:6px;background:var(--soft);color:var(--main)}
+.choice:disabled{opacity:1}
+.choice.dim{opacity:.5}
+.choice.ok{background:var(--soft);border:2px solid var(--main);font-weight:700}
+.choice.ng{background:var(--ngsoft);border:2px solid var(--ng)}
+.judge{font-size:22px;font-weight:700;margin-top:14px;color:var(--main)}
+.judge.bad{color:var(--ng)}
+label.f{display:block;margin-bottom:10px;font-size:14px;font-weight:700}
+label.f input,label.f textarea,label.f select{display:block;width:100%;font-weight:400;font-size:16px;margin-top:3px}
+input[type=text],input[type=password],input[type=search],textarea,select{border:1px solid #b8c5d6;border-radius:8px;padding:9px 11px;background:#fff}
+.thumbs{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.thumbs figure{margin:0;position:relative}
+.thumbs img{width:112px;height:112px;object-fit:cover;border-radius:8px;border:1px solid var(--line);display:block}
+.thumbs button{position:absolute;top:4px;right:4px;min-height:32px;width:32px;padding:0;font-weight:700}
+.thumbs figcaption{font-size:12px;color:var(--sub);text-align:center}
+.msg{white-space:pre-wrap;border-left:4px solid var(--main);background:var(--soft);padding:10px 14px;border-radius:4px;margin-top:12px}
+.msg.bad{border-color:var(--ng);background:var(--ngsoft)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th{font-size:13px;color:var(--sub);text-align:left;padding:6px}
+td{border-top:1px solid var(--line);padding:6px;vertical-align:top}
+td input[type=text]{width:100%;min-width:110px;padding:6px 8px;font-size:15px}
+input[type=checkbox]{width:20px;height:20px;vertical-align:middle}
+.item{display:grid;grid-template-columns:44px minmax(150px,1fr) 2.4fr auto;gap:12px;border-top:1px solid var(--line);padding:10px 0;align-items:start}
+.item strong{font-size:18px;overflow-wrap:anywhere}
+.tag{font-size:12px;border-radius:4px;padding:1px 7px;background:var(--soft);color:var(--main);white-space:nowrap}
+.tag.w{background:var(--ngsoft);color:var(--ng)}
+details>summary{cursor:pointer;font-weight:700}
+details[open]>summary{margin-bottom:12px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:8px;max-width:90vw;z-index:20}
+dialog{border:0;border-radius:12px;padding:16px;max-width:min(860px,96vw)}
+dialog::backdrop{background:rgba(10,20,40,.7)}
+video{width:100%;max-height:65vh;background:#000;border-radius:8px}
+@media(max-width:760px){
+ .two,.quiz{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr;gap:10px}
+ main{padding:12px}.bar{padding:8px 12px}nav button{padding:8px 10px}
+ .item{grid-template-columns:44px 1fr auto}.item .mean{grid-column:2/4}
+}
+@media(prefers-reduced-motion:no-preference){.track i{transition:width .3s}}
+</style>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1b4f9c">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+</head>
+<body>
+<header><div class="bar">
+ <h1>英検2級 単語マスター 100</h1>
+ <nav aria-label="画面の切り替え">
+  <button data-go="home">ホーム</button><button data-go="add">単語を追加</button><button data-go="list">単語帳</button><button data-go="set">設定</button>
+ </nav>
+</div></header>
+<main>
+
+<section id="home"><div class="two">
+ <div class="card">
+  <h2>今日の進み具合</h2>
+  <div><span class="big" id="hN">0</span> <span class="sub">/ 100問</span></div>
+  <div class="track" role="progressbar" aria-label="今日の目標" aria-valuemin="0" aria-valuemax="100" id="hBar"><i></i></div>
+  <div class="sub" id="hMsg"></div>
+  <dl class="stats">
+   <div><dt>今日の正答率</dt><dd id="hRate"></dd></div>
+   <div><dt>登録単語</dt><dd id="hAll"></dd></div>
+   <div><dt>苦手単語</dt><dd id="hWeak"></dd></div>
+   <div><dt>連続学習</dt><dd id="hStreak"></dd></div>
+  </dl>
+ </div>
+ <form class="card" id="startForm">
+  <h2>テストをはじめる</h2>
+  <fieldset><legend>出題モード</legend><div class="pick" id="modes"></div></fieldset>
+  <fieldset><legend>出題数</legend><div class="pick" id="counts"></div></fieldset>
+  <button class="pri" id="startBtn" style="width:100%;font-size:18px"></button>
+  <div class="sub" id="modeNote" style="margin-top:8px"></div>
+ </form>
+</div></section>
+
+<section id="quiz" hidden></section>
+
+<section id="add" hidden>
+ <div class="two">
+  <form class="card" id="oneForm">
+   <h2>1語ずつ追加</h2>
+   <label class="f">英単語（必須）<input type="text" name="w" required autocomplete="off" autocapitalize="off" lang="en"></label>
+   <label class="f">意味（必須）<input type="text" name="m" required autocomplete="off"></label>
+   <label class="f">品詞<select name="p" id="posSel"></select></label>
+   <label class="f">例文<input type="text" name="e" autocomplete="off" lang="en"></label>
+   <label class="f">例文の和訳<input type="text" name="j" autocomplete="off"></label>
+   <button class="pri">追加する</button>
+  </form>
+  <form class="card" id="bulkForm">
+   <h2>まとめて追加</h2>
+   <label class="f">1行に1語「英単語,意味」<textarea name="t" rows="10" placeholder="abandon,見捨てる&#10;abundant,豊富な"></textarea></label>
+   <button class="pri">まとめて追加する</button>
+   <div id="bulkMsg" role="status"></div>
+  </form>
+ </div>
+</section>
+
+<section id="list" hidden><div class="card">
+ <div class="row" style="margin-bottom:12px">
+  <input type="search" id="q" placeholder="英単語・意味でさがす" aria-label="単語をさがす" style="flex:1;min-width:200px">
+  <div class="pick" id="filters"></div>
+ </div>
+ <div class="sub" id="lCount"></div><div id="items"></div>
+</div></section>
+
+<section id="set" hidden>
+ <div class="two">
+ <div class="card">
+  <h2>バックアップ</h2>
+  <p class="sub">ブラウザの閲覧データを消すと記録も消えます。週に1回の書き出しをおすすめします。</p>
+  <div class="row"><button class="pri" id="exp">書き出す</button><button id="impAdd">単語だけ読み込んで足す</button><button id="impAll">全部を置き換えて復元</button></div>
+  <input type="file" id="impFile" accept=".json,application/json" hidden>
+  <div class="sub" id="bkMsg" style="margin-top:8px"></div>
+ </div>
+ <div class="card">
+  <h2>記録と単語</h2>
+  <div class="row"><button id="reset" class="del">進捗をリセット</button><button id="refill">初期の100語を戻す</button></div>
+  <p class="sub">リセットで消えるのは、今日の記録と苦手カウントだけです。単語は残ります。</p>
+  <label><input type="checkbox" id="auto"> 出題時に自動で発音する</label>
+ </div></div>
+</section>
+<footer class="sub" style="font-size:12px">学習の記録は、お使いの端末の中だけに保存されます。<br>英検は、公益財団法人 日本英語検定協会の登録商標です。このアプリは、同協会の承認や推奨、その他の検討を受けたものではありません。</footer>
+</main>
+<div id="toast" role="status" hidden></div>
+
+<script>
+'use strict';
+/* ===== 内蔵データ：英単語|意味|品詞|例文|和訳 ===== */
+const BUILTIN=`achieve|達成する|動詞|She worked hard to achieve her goal.|彼女は目標を達成するために懸命に努力した。
+affect|影響を与える|動詞|Lack of sleep can affect your health.|睡眠不足は健康に影響を与えることがある。
+afford|（経済的に）〜する余裕がある|動詞|We cannot afford to buy a new car.|私たちには新しい車を買う余裕がない。
+announce|発表する|動詞|The company announced a new product yesterday.|その会社は昨日、新製品を発表した。
+apologize|謝罪する|動詞|He apologized for being late.|彼は遅れたことを謝罪した。
+appreciate|感謝する|動詞|I really appreciate your help.|あなたの助けに本当に感謝しています。
+approve|承認する|動詞|The city approved the plan for a new park.|市は新しい公園の計画を承認した。
+attract|引きつける|動詞|The festival attracts many tourists every year.|その祭りは毎年多くの観光客を引きつける。
+avoid|避ける|動詞|You should avoid eating too much sugar.|砂糖のとりすぎは避けるべきだ。
+claim|主張する|動詞|He claims that he saw a famous actor.|彼は有名な俳優を見たと主張している。
+compete|競争する|動詞|Ten teams will compete in the tournament.|10チームがその大会で競い合う。
+complain|不満を言う|動詞|Some customers complained about the noise.|騒音について不満を言う客もいた。
+concentrate|集中する|動詞|I can't concentrate on my homework.|宿題に集中できない。
+consume|消費する|動詞|This machine consumes a lot of energy.|この機械は多くのエネルギーを消費する。
+contribute|貢献する|動詞|Everyone contributed to the success of the event.|全員がそのイベントの成功に貢献した。
+convince|納得させる|動詞|She convinced her parents that she was right.|彼女は自分が正しいと両親を納得させた。
+decline|（丁寧に）断る|動詞|He declined the invitation to the party.|彼はパーティーへの招待を断った。
+deliver|配達する|動詞|The package will be delivered tomorrow.|荷物は明日配達される。
+demand|要求する|動詞|The workers demanded higher pay.|労働者たちは賃上げを要求した。
+depend|頼る、〜次第である|動詞|Our plan depends on the weather.|私たちの計画は天気次第だ。
+discourage|やる気を失わせる|動詞|Don't let one mistake discourage you.|一度の失敗でやる気をなくさないで。
+distribute|配る、分配する|動詞|Volunteers distributed food to the families.|ボランティアがその家族たちに食料を配った。
+encourage|励ます|動詞|My teacher encouraged me to study abroad.|先生は留学するよう私を励ましてくれた。
+establish|設立する|動詞|The school was established in 1950.|その学校は1950年に設立された。
+estimate|見積もる|動詞|They estimate that the work will take a month.|彼らはその作業に1か月かかると見積もっている。
+examine|詳しく調べる|動詞|The doctor examined the patient carefully.|医師はその患者を注意深く診察した。
+expand|拡大する|動詞|The company plans to expand its business.|その会社は事業を拡大する計画だ。
+hesitate|ためらう|動詞|Please don't hesitate to ask questions.|遠慮なく質問してください。
+imitate|まねる|動詞|Children often imitate their parents.|子どもはよく親のまねをする。
+improve|改善する|動詞|I want to improve my English skills.|私は英語力を向上させたい。
+investigate|捜査する|動詞|The police are investigating the accident.|警察がその事故を捜査している。
+maintain|維持する|動詞|It is important to maintain good health.|健康を維持することは大切だ。
+participate|参加する|動詞|Over 200 people participated in the event.|200人以上がそのイベントに参加した。
+predict|予測する|動詞|It is difficult to predict earthquakes.|地震を予測するのは難しい。
+preserve|保存する|動詞|We must preserve these old buildings.|私たちはこれらの古い建物を保存しなければならない。
+prevent|防ぐ|動詞|Washing your hands helps prevent colds.|手洗いは風邪を防ぐのに役立つ。
+promote|促進する|動詞|The campaign promotes healthy eating.|そのキャンペーンは健康的な食事を推進している。
+recognize|見分けがつく、認識する|動詞|I didn't recognize him with his new glasses.|新しい眼鏡をかけた彼に気づかなかった。
+recover|回復する|動詞|She has recovered from her illness.|彼女は病気から回復した。
+reduce|減らす|動詞|We need to reduce plastic waste.|私たちはプラスチックごみを減らす必要がある。
+ability|能力|名詞|He has the ability to learn languages quickly.|彼には言語を早く習得する能力がある。
+advantage|有利な点、長所|名詞|One advantage of this phone is its long battery life.|この電話の長所の一つは電池が長持ちすることだ。
+agriculture|農業|名詞|Agriculture is the main industry in this area.|農業はこの地域の主要な産業だ。
+ancestor|先祖|名詞|My ancestors came from Hokkaido.|私の先祖は北海道の出身だ。
+atmosphere|雰囲気、大気|名詞|This restaurant has a relaxing atmosphere.|このレストランは落ち着いた雰囲気だ。
+audience|観客、聴衆|名詞|The audience clapped after the concert.|コンサートの後、観客は拍手をした。
+benefit|利益、恩恵|名詞|Regular exercise has many benefits.|定期的な運動には多くの利点がある。
+climate|気候|名詞|Coffee grows well in a warm climate.|コーヒーは暖かい気候でよく育つ。
+concern|心配、懸念|名詞|There is growing concern about water pollution.|水質汚染への懸念が高まっている。
+consequence|結果|名詞|You should think about the consequences of your actions.|自分の行動の結果について考えるべきだ。
+crop|農作物|名詞|The storm destroyed the farmer's crops.|嵐がその農家の作物をだめにした。
+customer|客、顧客|名詞|The shop gives free coffee to its customers.|その店は客に無料のコーヒーを出す。
+damage|損害、被害|名詞|The typhoon caused serious damage to the town.|台風は町に深刻な被害をもたらした。
+device|装置、機器|名詞|This device measures your heart rate.|この装置は心拍数を測る。
+disease|病気|名詞|Scientists are looking for a cure for the disease.|科学者たちはその病気の治療法を探している。
+effort|努力|名詞|Learning a language takes time and effort.|言語の習得には時間と努力が必要だ。
+electricity|電気|名詞|Solar panels produce electricity from sunlight.|太陽光パネルは日光から電気を作る。
+environment|環境|名詞|We should do more to protect the environment.|環境を守るためにもっと行動すべきだ。
+evidence|証拠|名詞|There is no evidence that he was there.|彼がそこにいたという証拠はない。
+expense|費用|名詞|Travel expenses will be paid by the company.|旅費は会社が負担する。
+experiment|実験|名詞|The students did an experiment in science class.|生徒たちは理科の授業で実験をした。
+facility|施設、設備|名詞|The hotel has excellent sports facilities.|そのホテルには素晴らしいスポーツ施設がある。
+fuel|燃料|名詞|This car uses less fuel than my old one.|この車は前の車より燃料を使わない。
+habit|習慣、癖|名詞|Reading before bed is a good habit.|寝る前の読書はよい習慣だ。
+immigrant|（他国からの）移民|名詞|Many immigrants live in this part of the city.|市のこの地区には多くの移民が住んでいる。
+income|収入|名詞|Her income has increased since she changed jobs.|転職してから彼女の収入は増えた。
+influence|影響（力）|名詞|His teacher had a great influence on him.|先生は彼に大きな影響を与えた。
+ingredient|材料、成分|名詞|Mix all the ingredients in a large bowl.|すべての材料を大きなボウルで混ぜてください。
+landscape|風景|名詞|She paints landscapes of the countryside.|彼女は田舎の風景を描く。
+opportunity|機会|名詞|Studying abroad is a great opportunity.|留学は素晴らしい機会だ。
+passenger|乗客|名詞|All passengers must wear seat belts.|乗客は全員シートベルトを着用しなければならない。
+population|人口|名詞|The population of the village is getting smaller.|その村の人口は減ってきている。
+resource|資源|名詞|Water is an important natural resource.|水は重要な天然資源だ。
+shortage|不足|名詞|There is a shortage of doctors in rural areas.|地方では医師が不足している。
+species|（生物の）種|名詞|Many species of birds live in this forest.|この森には多くの種の鳥がすんでいる。
+ancient|古代の|形容詞|We visited an ancient temple in Greece.|私たちはギリシャの古代の神殿を訪れた。
+anxious|心配して、不安な|形容詞|He was anxious about the exam results.|彼は試験の結果を心配していた。
+available|利用できる、入手できる|形容詞|Tickets are available online.|チケットはオンラインで入手できる。
+aware|気づいて、知って|形容詞|Are you aware of the new school rules?|新しい校則を知っていますか。
+complicated|複雑な|形容詞|The instructions were too complicated to understand.|その説明は複雑すぎて理解できなかった。
+convenient|便利な|形容詞|The station is in a convenient location.|その駅は便利な場所にある。
+effective|効果的な|形容詞|This is an effective way to remember words.|これは単語を覚える効果的な方法だ。
+efficient|効率的な|形容詞|The new system is faster and more efficient.|新しいシステムはより速く、より効率的だ。
+essential|不可欠な|形容詞|Water is essential for life.|水は生命に不可欠だ。
+familiar|よく知っている、なじみのある|形容詞|I am not familiar with this area.|私はこの辺りをよく知らない。
+flexible|柔軟な|形容詞|Our working hours are flexible.|私たちの勤務時間は融通がきく。
+generous|気前のよい、寛大な|形容詞|It was generous of him to pay for everyone.|全員分を払ってくれるとは、彼は気前がよかった。
+harmful|有害な|形容詞|Smoking is harmful to your health.|喫煙は健康に有害だ。
+permanent|永続的な|形容詞|She is looking for a permanent job.|彼女は長く続けられる定職を探している。
+reasonable|（値段などが）手頃な、妥当な|形容詞|The food was good and the prices were reasonable.|料理はおいしく、値段も手頃だった。
+reliable|信頼できる|形容詞|We need a reliable source of information.|私たちには信頼できる情報源が必要だ。
+responsible|責任がある|形容詞|Who is responsible for this project?|この企画の責任者は誰ですか。
+significant|重要な、かなりの|形容詞|There was a significant change in the weather.|天候に大きな変化があった。
+sufficient|十分な|形容詞|We have sufficient time to finish the work.|その仕事を終えるのに十分な時間がある。
+temporary|一時的な|形容詞|He found a temporary job for the summer.|彼は夏の間の一時的な仕事を見つけた。
+eventually|最終的に、ついに|副詞|After many tries, she eventually passed the test.|何度も挑戦して、彼女はついに試験に合格した。
+frequently|頻繁に|副詞|Buses run frequently in the morning.|朝はバスが頻繁に走っている。
+gradually|徐々に|副詞|The weather is gradually getting warmer.|天気は徐々に暖かくなっている。
+immediately|すぐに|副詞|Please call me immediately if something happens.|何かあったらすぐに電話してください。
+nevertheless|それにもかかわらず|副詞|It was raining. Nevertheless, they played the game.|雨が降っていた。それにもかかわらず、彼らは試合をした。`
+.split('\n').map(l=>{const [w,m,p,e,j]=l.split('|');return{w,m,p,e,j}});
+
+const KEY='eiken2_app_data_v3',OLD='eiken2_app_data_v2',GOAL=100;
+const POS=['名詞','動詞','形容詞','副詞','熟語','その他'],STEP=[0,1,3,7,14,30];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const day=(n=0)=>{const d=new Date();d.setDate(d.getDate()+n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const id=w=>w.trim().toLowerCase().replace(/\s+/g,' ');
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[a[i],a[k]]=[a[k],a[i]]}return a};
+const clean=(v,n=300)=>typeof v==='string'?v.trim().replace(/\s+/g,' ').slice(0,n):'';
+const int=v=>Number.isFinite(+v)?Math.max(0,Math.floor(+v)):0;
+const isDay=v=>/^\d{4}-\d\d-\d\d$/.test(v)?v:'';
+
+/* ===== 保存 ===== */
+function norm(x){ // 旧版・バックアップ・AIのどの形も同じ形にそろえる
+  if(!x||typeof x!=='object')return null;
+  const w=clean(x.w??x.word,80),m=clean(x.m??x.meaning,120);if(!w||!m)return null;
+  const p=clean(x.p??x.pos,20);
+  return{w,m,p:POS.includes(p)?p:(POS.find(q=>p&&q[0]===p[0])||'その他'),e:clean(x.e??x.example),j:clean(x.j??x.exampleJa),
+    added:isDay(x.added),weak:int(x.weak??x.wrongCount??x.missCount??x.weakCount),box:Math.min(5,int(x.box)),due:isDay(x.due),seen:int(x.seen)};
+}
+function uniq(list){const s=new Set;return list.map(norm).filter(x=>x&&!s.has(id(x.w))&&s.add(id(x.w)))}
+function normDB(o){
+  const days={};for(const[k,v]of Object.entries(o.days||{}))if(isDay(k)&&v){const n=int(v.n);days[k]={n,c:Math.min(n,int(v.c))}}
+  const t=o.opt||{};return{v:3,words:uniq(o.words),days,opt:{count:[10,20,50,100].includes(t.count)?t.count:20,mode:MODES[t.mode]?t.mode:'rec',auto:t.auto!==false},backup:isDay(o.backup)};
+}
+const MODES={rec:'おすすめ（復習優先）',all:'全単語ランダム',weak:'苦手単語だけ',today:'今日追加した単語だけ'};
+let db;
+function load(){
+  let raw=null;try{raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);if(!Array.isArray(o.words))throw 0;db=normDB(o);return}}
+  catch{if(raw)try{localStorage.setItem(KEY+'_broken',raw)}catch{}}
+  let old=[];try{const o=JSON.parse(localStorage.getItem(OLD)||'null');old=Array.isArray(o)?o:Array.isArray(o?.words)?o.words:[]}catch{}
+  db=normDB({words:[...old,...BUILTIN]});save();
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db));return true}catch{toast('保存できませんでした。設定からバックアップを書き出してください。');return false}}
+function addWords(list){let ok=0,dup=0;const have=new Set(db.words.map(x=>id(x.w)));
+  for(const r of list){const x=norm(r);if(!x)continue;if(have.has(id(x.w))){dup++;continue}
+    have.add(id(x.w));Object.assign(x,{added:day(),weak:0,box:0,due:'',seen:0});db.words.unshift(x);ok++}
+  save();return{ok,dup}}
+
+/* ===== 共通 ===== */
+let tt;function toast(s){const t=$('#toast');t.textContent=s;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,4000)}
+function msg(el,s,bad){el.innerHTML=s?`<div class="msg${bad?' bad':''}">${esc(s)}</div>`:''}
+function speak(s){if(!('speechSynthesis'in window))return toast('このブラウザは読み上げに対応していません。');
+  speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.lang='en-US';u.rate=.9;
+  const v=speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang));u.voice=v.find(v=>/US/i.test(v.lang)&&v.localService)||v.find(v=>/US/i.test(v.lang))||v[0]||null;speechSynthesis.speak(u)}
+if('speechSynthesis'in window)speechSynthesis.getVoices();
+let view='home',quiz=null;
+function go(v){
+  if(view==='quiz'&&quiz&&!quiz.end&&v!=='quiz'){if(!confirm('テストを途中でやめますか？\nここまでの解答は記録されています。'))return;quiz=null}
+  view=v;for(const s of ['home','quiz','add','list','set'])$('#'+s).hidden=s!==v;
+  $$('nav button').forEach(b=>b.dataset.go===v?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  ({home:drawHome,list:drawList,set:drawSet}[v]||(()=>{}))();scrollTo(0,0)}
+$$('nav button').forEach(b=>b.onclick=()=>go(b.dataset.go));
+
+/* ===== ホーム ===== */
+const radios=(name,o,cur)=>Object.entries(o).map(([k,t])=>`<label><input type="radio" name="${name}" value="${k}"${k==cur?' checked':''}><span>${t}</span></label>`).join('');
+function pool(mode){const t=day(),W=db.words;
+  if(mode==='weak')return shuffle(W.filter(x=>x.weak>0)).sort((a,b)=>b.weak-a.weak);
+  if(mode==='today')return shuffle(W.filter(x=>x.added===t));
+  if(mode==='rec'){const r=x=>x.seen&&x.due<=t?0:!x.seen?1:2;return shuffle(W).sort((a,b)=>r(a)-r(b)||(r(a)===2?a.due.localeCompare(b.due):b.weak-a.weak))}
+  return shuffle(W)}
+function drawHome(){
+  const d=db.days[day()]||{n:0,c:0};$('#hN').textContent=d.n;$('#hBar i').style.width=Math.min(100,d.n/GOAL*100)+'%';$('#hBar').setAttribute('aria-valuenow',Math.min(100,d.n));
+  $('#hMsg').textContent=d.n>=GOAL?'今日の目標を達成しました。':`目標まであと${GOAL-d.n}問`;
+  $('#hRate').textContent=d.n?Math.round(d.c/d.n*100)+'%':'—';$('#hAll').textContent=db.words.length+'語';$('#hWeak').textContent=db.words.filter(x=>x.weak).length+'語';
+  let s=0,i=d.n?0:-1;while(db.days[day(i)]?.n){s++;i--}$('#hStreak').textContent=s+'日';
+  $('#modes').innerHTML=radios('mode',MODES,db.opt.mode);$('#counts').innerHTML=radios('count',{10:'10問',20:'20問',50:'50問',100:'100問'},db.opt.count);startLabel()}
+function startLabel(){const n=pool(db.opt.mode).length,q=Math.min(n,db.opt.count);$('#startBtn').disabled=!q;$('#startBtn').textContent=q?`${q}問のテストをはじめる`:'出題できる単語がありません';
+  $('#modeNote').textContent=!q?{weak:'苦手単語はありません。間違えた単語がここに入ります。',today:'今日追加した単語はまだありません。'}[db.opt.mode]||'単語を追加してください。'
+   :db.opt.mode==='rec'?'復習の時期が来た単語、まだ解いていない単語の順に選びます。':q<db.opt.count?`対象の単語が${n}語のため、${q}問になります。`:''}
+$('#startForm').onchange=e=>{if(e.target.name==='mode')db.opt.mode=e.target.value;if(e.target.name==='count')db.opt.count=+e.target.value;save();startLabel()};
+$('#startForm').onsubmit=e=>{e.preventDefault();start(pool(db.opt.mode).slice(0,db.opt.count))};
+
+/* ===== テスト ===== */
+const parts=m=>m.replace(/（.*?）/g,'').split(/[、,，;；\/・]/).map(s=>s.trim()).filter(Boolean);
+function choices(x){const used=new Set(parts(x.m)),out=[x.m];
+  const src=[...shuffle(db.words.filter(y=>y.p===x.p)),...shuffle(BUILTIN.filter(y=>y.p===x.p)),...shuffle(db.words),...shuffle(BUILTIN)];
+  for(const y of src){if(out.length>3)break;if(id(y.w)===id(x.w)||out.includes(y.m))continue;const p=parts(y.m);if(p.some(s=>used.has(s)))continue;p.forEach(s=>used.add(s));out.push(y.m)}
+  return shuffle(out)}
+function start(words){if(!words.length)return;quiz={list:shuffle(words).map(x=>x.w),i:0,ok:0,miss:[],end:false};go('quiz');ask()}
+const find=w=>db.words.find(x=>id(x.w)===id(w));
+function mark(x){const st=x.w.length>4?x.w.replace(/(e|y)$/i,''):x.w;const re=new RegExp('\\b('+st.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'[a-z]*)','i');
+  const m=re.exec(x.e);return m?esc(x.e.slice(0,m.index))+'<b>'+esc(m[0])+'</b>'+esc(x.e.slice(m.index+m[0].length)):esc(x.e)}
+function ask(){const Q=quiz;while(Q.i<Q.list.length&&!find(Q.list[Q.i]))Q.list.splice(Q.i,1);
+  if(Q.i>=Q.list.length)return result();
+  const x=find(Q.list[Q.i]);Q.done=false;Q.opts=choices(x);
+  $('#quiz').innerHTML=`<div class="row" style="justify-content:space-between"><span><b>${Q.i+1}</b> / ${Q.list.length}問　正解 ${Q.ok}</span><button class="txt" id="quit">やめる</button></div>
+  <div class="track" style="margin:4px 0 16px"><i style="width:${Q.i/Q.list.length*100}%"></i></div>
+  <div class="quiz"><div class="card"><div class="sub">${esc(x.p)}</div><div class="word" lang="en">${esc(x.w)}</div>
+   <div class="row" style="margin-top:12px"><button id="say">発音を聞く（S）</button>${x.e?'<button id="hint">例文ヒント（H）</button>':''}</div>
+   <div id="exBox" hidden><div class="ex" lang="en">${mark(x)}</div></div><div id="fb" aria-live="polite"></div></div>
+  <div><div id="opts">${Q.opts.map((o,i)=>`<button class="choice" data-i="${i}"><kbd>${i+1}</kbd><span>${esc(o)}</span></button>`).join('')}</div>
+   <button class="txt" id="dunno">わからない（0）</button><button class="pri" id="next" hidden style="width:100%;font-size:18px"></button></div></div>`;
+  $('#quit').onclick=()=>go('home');$('#say').onclick=()=>speak(x.w);if(x.e)$('#hint').onclick=()=>$('#exBox').hidden=false;
+  $$('#opts .choice').forEach(b=>b.onclick=()=>answer(+b.dataset.i));$('#dunno').onclick=()=>answer(-1);
+  if(db.opt.auto)speak(x.w)}
+function answer(i){const Q=quiz;if(!Q||Q.done||Q.end)return;const x=find(Q.list[Q.i]);if(!x)return;Q.done=true;
+  const ok=Q.opts[i]===x.m,t=day(),d=db.days[t]||(db.days[t]={n:0,c:0});d.n++;
+  if(ok){d.c++;Q.ok++;x.weak=Math.max(0,x.weak-1);if(!x.seen||x.due<=t){x.box=Math.min(5,x.box+1);x.due=day(STEP[x.box])}}
+  else{x.weak++;x.box=0;x.due=t;Q.miss.push(x.w)}
+  x.seen++;save();
+  $$('#opts .choice').forEach((b,k)=>{b.disabled=true;b.classList.add(Q.opts[k]===x.m?'ok':k===i?'ng':'dim')});
+  $('#dunno').hidden=true;if(x.e){$('#hint').hidden=true;$('#exBox').hidden=false}
+  $('#fb').innerHTML=`${x.j?`<div class="sub">${esc(x.j)}</div>`:''}<div class="judge${ok?'':' bad'}">${ok?'○ 正解':'× 不正解'}</div><div><b>${esc(x.w)}</b>：${esc(x.m)}</div>${ok?'':'<div class="sub">苦手単語に記録しました。</div>'}${x.e?'<button class="txt" id="sayEx">例文を聞く</button>':''}`;
+  if(x.e)$('#sayEx').onclick=()=>speak(x.e);
+  const n=$('#next');n.textContent=Q.i+1<Q.list.length?'次の問題へ（Enter）':'結果を見る（Enter）';n.hidden=false;n.onclick=()=>{Q.i++;ask()};n.focus()}
+function result(){const Q=quiz;Q.end=true;const n=Q.list.length,miss=[...new Set(Q.miss)].map(find).filter(Boolean);
+  $('#quiz').innerHTML=`<div class="card"><h2>テストの結果</h2><div><span class="big">${n?Math.round(Q.ok/n*100):0}%</span> <span class="sub">${n}問中 ${Q.ok}問正解</span></div>
+  <div class="row" style="margin-top:16px">${miss.length?`<button class="pri" id="again">間違えた${miss.length}語をもう一度</button>`:''}<button id="toHome">ホームへ</button></div></div>
+  ${miss.length?`<div class="card"><h2>間違えた単語</h2>${miss.map(x=>`<div class="item"><button data-say="${esc(x.w)}" aria-label="${esc(x.w)}の発音" style="padding:0">♪</button><strong lang="en">${esc(x.w)}</strong><div class="mean">${esc(x.m)}<div class="sub">${esc(x.e)}</div></div><span></span></div>`).join('')}</div>`:''}`;
+  if(miss.length)$('#again').onclick=()=>start(miss);$('#toHome').onclick=()=>go('home');$$('#quiz [data-say]').forEach(b=>b.onclick=()=>speak(b.dataset.say));(($('#again')||$('#toHome'))).focus()}
+addEventListener('keydown',e=>{if(view!=='quiz'||!quiz||quiz.end||e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;const k=e.key.toLowerCase();
+  if(k>='1'&&k<='4'&&k.length===1)answer(+k-1);else if(k==='0')answer(-1);else if(k==='s')$('#say').click();else if(k==='h'&&$('#hint'))$('#hint').click()});
+
+/* ===== 単語帳 ===== */
+let filter='all';$('#filters').innerHTML=radios('flt',{all:'すべて',weak:'苦手のみ',today:'今日追加'},'all');
+$('#filters').onchange=e=>{filter=e.target.value;drawList()};$('#q').oninput=()=>drawList();
+function drawList(){const q=$('#q').value.trim().toLowerCase(),t=day();
+  const L=db.words.filter(x=>(filter==='all'||(filter==='weak'?x.weak:x.added===t))&&(!q||(x.w+' '+x.m).toLowerCase().includes(q)));
+  $('#lCount').textContent=L.length+'語';
+  $('#items').innerHTML=L.map(x=>`<div class="item"><button data-say="${esc(x.w)}" aria-label="${esc(x.w)}の発音" style="padding:0">♪</button><div><strong lang="en">${esc(x.w)}</strong><br><span class="tag">${esc(x.p)}</span> ${x.weak?`<span class="tag w">苦手 ${x.weak}</span>`:''}</div><div class="mean">${esc(x.m)}<div class="sub">${esc(x.e)}${x.j?'<br>'+esc(x.j):''}</div></div><button class="txt del" data-del="${esc(x.w)}" aria-label="${esc(x.w)}を削除">削除</button></div>`).join('')||'<p class="sub">当てはまる単語がありません。</p>'}
+$('#items').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.say)return speak(b.dataset.say);
+  if(confirm(`「${b.dataset.del}」を削除しますか？`)){db.words=db.words.filter(x=>x.w!==b.dataset.del);save();drawList()}};
+
+/* ===== 手動・一括 ===== */
+$('#posSel').innerHTML=POS.map(p=>`<option>${p}</option>`).join('');
+$('#oneForm').onsubmit=e=>{e.preventDefault();const f=e.target,o=Object.fromEntries(new FormData(f));if(!norm(o))return toast('英単語と意味を入力してください。');
+  const r=addWords([o]);if(r.ok){toast(`「${o.w.trim()}」を追加しました。`);f.reset();f.w.focus()}else toast(`「${o.w.trim()}」は登録済みです。`)};
+$('#bulkForm').onsubmit=e=>{e.preventDefault();const f=e.target,bad=[],L=[];
+  f.t.value.split(/\r?\n/).forEach(l=>{if(!l.trim())return;const m=/^([^,，\t]+)[,，\t](.+)$/.exec(l),x=m&&norm({w:m[1],m:m[2]});x?L.push(x):bad.push(l)});
+  if(!L.length&&!bad.length)return msg($('#bulkMsg'),'単語を入力してください。',true);
+  const r=addWords(L);msg($('#bulkMsg'),`${r.ok}語を追加しました。`+(r.dup?`\n登録済みのため飛ばした単語：${r.dup}語`:'')+(bad.length?`\n読み取れなかった行（入力欄に残しました）：${bad.length}行`:''),!r.ok);f.t.value=bad.join('\n')};
+
+/* ===== 設定 ===== */
+function drawSet(){$('#auto').checked=db.opt.auto;$('#bkMsg').textContent=db.backup?`前回の書き出し：${db.backup}`:'まだ書き出していません。'}
+$('#auto').onchange=e=>{db.opt.auto=e.target.checked;save()};
+$('#exp').onclick=()=>{db.backup=day();save();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,1)],{type:'application/json'}));a.download=`英検2級単語_バックアップ_${day().replace(/-/g,'')}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);drawSet()};
+let impMode='';$('#impAdd').onclick=()=>{impMode='add';$('#impFile').click()};$('#impAll').onclick=()=>{impMode='all';$('#impFile').click()};
+$('#impFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;let o;try{o=JSON.parse(await f.text());if(!Array.isArray(o.words)||!uniq(o.words).length)throw 0}catch{return toast('このアプリのバックアップとして読み取れませんでした。')}
+  if(impMode==='add'){const r=addWords(o.words);toast(`${r.ok}語を足しました（登録済み ${r.dup}語）。`)}
+  else if(confirm(`今の単語と記録をすべて消し、バックアップの${uniq(o.words).length}語と記録に置き換えますか？`)){db=normDB(o);save();toast('復元しました。')}drawSet()};
+$('#reset').onclick=()=>{if(confirm('今日の記録と苦手カウントを消しますか？\n単語は残ります。')){delete db.days[day()];db.words.forEach(x=>x.weak=0);save();toast('リセットしました。')}};
+$('#refill').onclick=()=>{const have=new Set(db.words.map(x=>id(x.w))),L=uniq(BUILTIN).filter(x=>!have.has(id(x.w)));db.words.push(...L);save();toast(L.length?`${L.length}語を戻しました。`:'初期の100語はすべてそろっています。')};
+addEventListener('storage',e=>{if(e.key===KEY&&e.newValue){load();if(view==='home')drawHome();if(view==='list')drawList()}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&view==='home')drawHome()});
+load();go('home');
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+navigator.storage?.persist?.().catch(()=>{});
+</script>
+</body>
+</html>

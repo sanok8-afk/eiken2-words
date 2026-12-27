@@ -1,0 +1,22 @@
+{
+ "name": "英検2級 単語マスター 100",
+ "short_name": "2級単語",
+ "lang": "ja",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#f2f6fb",
+ "theme_color": "#1b4f9c",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}
